@@ -54,7 +54,7 @@ public function index(Request $request)
         'address'     => 'nullable|string',
         'birth_place' => 'nullable|string|max:255',
         'birth_date'  => 'nullable|date',
-        'no_hp'       => 'nullable|string|max:20',
+        'no_hp'       => ['required', 'regex:/^[0-9]{12,13}$/'],
     ]);
 
     // 📸 UPLOAD PHOTO
@@ -93,6 +93,7 @@ public function index(Request $request)
         'name'  => 'required',
         'email' => 'required|email|unique:users,email,'.$user->id,
         'role'  => 'required',
+        'no_hp' => ['required', 'regex:/^[0-9]{12,13}$/'],
     ]);
 
     $data = $request->only([

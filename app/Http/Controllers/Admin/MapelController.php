@@ -62,7 +62,7 @@ public function store(Request $request)
     }
 
     Mapel::create([
-        'name'   => $name,   // ★ SIMPAN lowercase
+        'name'   => ucwords($name), // ✅ SIMPAN RAPI
         'durasi' => $request->durasi,
     ]);
 
@@ -101,7 +101,7 @@ public function update(Request $request, Mapel $mapel)
     }
 
     $mapel->update([
-        'name'   => $name,
+        'name'   => ucwords($name), // ✅ SIMPAN RAPI
         'durasi' => $request->durasi,
     ]);
 

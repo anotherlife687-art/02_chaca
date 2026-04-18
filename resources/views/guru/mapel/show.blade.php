@@ -65,8 +65,22 @@
                         </td>
 
                         <td class="text-center">
-                            {{ \Carbon\Carbon::parse($t->deadline)->format('d M Y') }}
-                        </td>
+    @php
+        $deadline = \Carbon\Carbon::parse($t->deadline);
+    @endphp
+
+    {{ $deadline->format('d M Y') }}
+
+    <div class="mt-1">
+        @if($deadline->isPast())
+            <span class="badge bg-danger">Terlambat</span>
+        @elseif($deadline->isToday())
+            <span class="badge bg-warning text-dark">Hari ini</span>
+        @else
+            <span class="badge bg-success">Aktif</span>
+        @endif
+    </div>
+</td>
 
                         <td class="text-center">
 

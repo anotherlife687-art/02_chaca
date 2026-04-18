@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers;
 
+
+use Illuminate\Support\Facades\Auth;
 //import model product
-use App\Models\User; 
+use App\Models\User;
+use App\Models\Nilai;
 
 //import return type View
 use Illuminate\View\View;
@@ -15,8 +18,16 @@ class SiswaController extends Controller
      *
      * @return void
      */
-    public function index()
+   public function index()
 {
- return view('siswa.dashboard');
+    $nilai = \App\Models\Nilai::with([
+            'tugas.pengampu.guru',
+            'tugas.pengampu.mapel'
+        ])
+        ->where('siswa_id', auth::id())
+        ->get();
+
+    return view('siswa.dashboard', compact('nilai'));
 }
+
 }

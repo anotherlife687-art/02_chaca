@@ -129,13 +129,33 @@
                             </div>
 
                             {{-- NO HP --}}
-                            <div class="mb-4">
-                                <label class="fw-bold">NO HP</label>
-                                <input type="text"
-                                       name="no_hp"
-                                       value="{{ old('no_hp',$user->no_hp) }}"
-                                       class="form-control">
-                            </div>
+                            {{-- NO HP --}}
+<div class="mb-4">
+    <label class="fw-bold">NO HP</label>
+
+    <input type="text"
+       name="no_hp"
+       value="{{ old('no_hp') }}"
+       class="form-control @error('no_hp') is-invalid @enderror"
+       maxlength="13"
+       minlength="12"
+       pattern="[0-9]{12,13}"
+       oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+       
+    {{-- ERROR MESSAGE --}}
+    @error('no_hp')
+        <div class="alert alert-danger mt-2">
+            {{ $message }}
+        </div>
+    @enderror
+
+    {{-- INFO HELPER --}}
+    @if(!$errors->has('no_hp'))
+        <small class="text-muted">
+            Nomor HP harus 12–13 digit angka (tanpa huruf atau simbol).
+        </small>
+    @endif
+</div>
 
                             {{-- BUTTON --}}
                             <button type="submit" class="btn btn-primary me-2">
